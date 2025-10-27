@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Dark neon theme (Olymp Trade inspired) */
+    --background: 230 14% 6%; /* very dark navy */
+    --background-2: 250 20% 4%; /* deep purple for gradient */
+    --foreground: 220 10% 96%;
+
+    --card: 230 18% 8%;
+    --card-foreground: 220 10% 96%;
+
+    --popover: 230 18% 8%;
+    --popover-foreground: 220 10% 96%;
+
+    --primary: 230 90% 60%; /* neon blue-ish */
+    --primary-foreground: 220 10% 96%;
+
+    --accent-1: 260 90% 60%; /* purple */
+    --accent-2: 190 90% 60%; /* teal */
+    --accent-3: 210 100% 60%; /* bright cyan */
+
+    --muted: 230 16% 12%;
+    --muted-foreground: 220 10% 70%;
+
+    --success: 160 70% 45%;
+    --danger: 0 74% 60%;
+
+    --border: 230 16% 12%;
+    --input: 230 16% 12%;
+    --ring: 230 90% 60%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 230 16% 8%;
+    --sidebar-foreground: 220 10% 96%;
+    --sidebar-border: 230 16% 12%;
+
+    --chart-1: 205 100% 60%;
+    --chart-2: 260 100% 60%;
+    --chart-3: 180 100% 48%;
+    --chart-4: 300 80% 50%;
+    --chart-5: 200 100% 60%;
+  }
+
+  .dark {
+    /* same dark theme (explicit) */
+    --background: 230 14% 5%;
+    --background-2: 260 20% 4%;
+    --foreground: 220 10% 96%;
+
+    --card: 230 18% 8%;
+    --card-foreground: 220 10% 96%;
+
+    --primary: 230 90% 60%;
+    --accent-1: 260 90% 60%;
+    --accent-2: 190 90% 60%;
+
+    --muted: 230 16% 12%;
+    --muted-foreground: 220 10% 70%;
+
+    --border: 230 16% 12%;
+    --input: 230 16% 12%;
+    --ring: 230 90% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color: hsl(var(--foreground));
+    background-image: radial-gradient( at 10% 10%, rgba(88,28,135,0.12) 0%, transparent 20% ), linear-gradient(180deg, hsl(var(--background)) 0%, hsl(var(--background-2)) 100%);
+    background-color: hsl(var(--background));
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+}
+
+/* Apple-inspired utilities */
+@layer components {
+  /* neon themed utilities */
+  .neon-hero {
+    @apply text-5xl md:text-6xl font-extrabold leading-tight tracking-tight text-white;
+  }
+
+  .neon-subtitle {
+    @apply text-lg text-muted-foreground;
+  }
+
+  .neon-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border: 1px solid rgba(255,255,255,0.04);
+    @apply rounded-xl text-card-foreground shadow-neon-sm transition-transform duration-300;
+    backdrop-filter: blur(6px);
+  }
+
+  .neon-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--tw-shadow-neon-glow, 0 0 18px rgba(99,102,241,0.22));
+  }
+
+  .neon-btn {
+    @apply inline-flex items-center gap-2 px-5 py-2 rounded-full text-sm font-semibold text-white;
+    background: linear-gradient(90deg, rgba(99,102,241,1), rgba(139,92,246,1));
+    box-shadow: 0 6px 30px rgba(99,102,241,0.18), 0 0 30px rgba(139,92,246,0.12) inset;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+  }
+
+  .neon-btn:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 10px 50px rgba(99,102,241,0.26), 0 0 40px rgba(139,92,246,0.18) inset;
+  }
+
+  .glow {
+    filter: drop-shadow(0 6px 30px rgba(99,102,241,0.18));
+  }
+
+  .fade-in {
+    opacity: 0; transform: translateY(6px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-in.in-view { opacity: 1; transform: translateY(0); }
+
+  .pulse-on-hover:hover { animation: neon-pulse 2.6s ease-in-out infinite; }
+
+  .parallax { will-change: transform; }
+}
+
+/* simple utility to avoid image stretching in hero cards */
+.apple-hero-img { object-fit: cover; border-radius: 0.75rem; }
